@@ -800,6 +800,16 @@ public:
         }
 
         /**
+         * Return the frame base of the current function.  This is used to
+         * implement DW_OP_fbreg, which addresses local variables relative to
+         * the enclosing subprogram's DW_AT_frame_base (commonly the CFA).
+         */
+        virtual taddr frame_base()
+        {
+                throw expr_error("DW_OP_fbreg operations not supported");
+        }
+
+        /**
          * Implement DW_OP_deref_size.
          */
         virtual taddr deref_size(taddr address, unsigned size)
